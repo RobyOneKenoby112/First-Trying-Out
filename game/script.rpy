@@ -1,9 +1,4 @@
-﻿# The script of the game goes in this file.
-
-# Declare characters used by this game. The color argument colorizes the
-# name of the character.
-
-define c = Character("Andrei")
+﻿define c = Character("Andrei")
 define i = Character("Roby")
 define p = Character("The Guys")
 define a = Character("Placeholder")
@@ -11,39 +6,41 @@ define b = Character("Placeholder")
 define d = Character("Johnny Kid")
 define e = Character("Parfenie Costica - \"Directorul\"")
 
-
-# The game starts here.
+image parfenie speaking:
+    "parfenie speaking.png"
+    zoom 2
 
 label start:
 
-    # Show a background. This uses a placeholder by default, but you can
-    # add a file (named either "bg room.png" or "bg room.jpg") to the
-    # images directory to show it.
-
+    play music missionimpossibaby
     scene scoala ion
-
-    # This shows a character sprite. A placeholder is used, but you can
-    # replace it by adding a file named "eileen happy.png" to the images
-    # directory.
-
     show parfenie looking
 
-    # These display lines of dialogue.
-
     e "Unde vă duceți voi, măi băjeți?!"
-
     e "Nu vedeți că ninge afară, luați-vă o căciulă pe cap și o geacă mai groasă!"
-
-    # This ends the game.
-
-    hide parfenie
-
-    show johnny kid
+    
+    show parfenie at left
+    show johnny kid at right 
+    with fade
 
     d "Dar noi ne ducem să luăm o înghețată..."
+    hide parfenie 
+    hide johnny 
+    with dissolve
 
-    "To be continued..."
+    "Parfenie Costică se supără și urcă pe scenă"
+    jump scena
 
-    "Please make a donation, it means a lot!!! Thank youuuuu!"
+    return
 
+label scena:
+    play music ap fadeout .5
+    scene scena
+    show parfenie speaking
+    "Parfenie Costică vă cântă despre ascultarea de părinți..."
+    menu:
+        "Oprește!":
+            return
+        "Ia de la început!":
+            jump start
     return
